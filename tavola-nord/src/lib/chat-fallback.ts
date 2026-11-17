@@ -92,8 +92,28 @@ export async function answerWithoutAi(locale: Locale, question: string): Promise
       case "drinks": {
         const drinks = menu.filter((item) => /drikke|drink|alkoholfri/i.test(item.category)).slice(0, 6);
         const list = drinks.map((d) => `- ${d.name}, ${d.priceNok} kr`).join("\n");
+        // Neutral facts given on request only – no prices, brands, praise or offers for alcohol (alkoholloven § 9-2).
+        const { beerWineCider, spirits } = brand.alcohol;
+        const kinds = [
+          beerWineCider ? (nb ? "øl, vin og cider" : "beer, wine and cider") : "",
+          spirits ? (nb ? "drinker med brennevin" : "drinks with spirits") : "",
+        ].filter(Boolean);
+        const age = [
+          beerWineCider ? (nb ? "18 år for øl, vin og cider" : "18 for beer, wine and cider") : "",
+          spirits ? (nb ? "20 år for brennevin" : "20 for spirits") : "",
+        ].filter(Boolean);
+        const alcoholLine = kinds.length
+          ? nb
+            ? `Vi har skjenkebevilling og serverer både drikke med og uten alkohol. Med alkohol: ${kinds.join(", samt ")}. Aldersgrensen er ${age.join(" og ")}, og vi ber om legitimasjon. Spør i baren om utvalget.`
+            : `We have a licence to serve alcohol, so we serve drinks both with and without alcohol. With alcohol: ${kinds.join(", plus ")}. The age limit is ${age.join(" and ")}, and we ask for ID. Ask at the bar about the selection.`
+          : "";
         parts.push(
-          `${nb ? "Vi anbefaler våre alkoholfrie drikker fra øyene:" : "We recommend our alcohol-free island drinks:"}${list ? `\n${list}` : ""}\n${page("menu")}`,
+          [
+            alcoholLine,
+            `${nb ? "Alkoholfritt:" : "Alcohol-free:"}${list ? `\n${list}` : ""}\n${page("menu")}`,
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
         );
         break;
       }

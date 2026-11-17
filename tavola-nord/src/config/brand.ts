@@ -104,6 +104,15 @@ export const brand = {
     /** Each table in the planner seats this many guests. */
     seatsPerTable: 12,
   },
+  /**
+   * What the bar may serve under its skjenkebevilling. The chat only mentions these when a guest
+   * asks about drinks, in a neutral, factual way (no prices, brands, praise or offers), because
+   * alkoholloven § 9-2 bans alcohol advertising. Set spirits to false if the licence has no group 3.
+   */
+  alcohol: {
+    beerWineCider: true, // gruppe 1 og 2 (inntil 22 %), 18-årsgrense
+    spirits: true, // gruppe 3 (over 22 %), 20-årsgrense
+  },
 };
 
 /** "24:00" reads as midnight to guests, and "27:00" as 03:00. */
