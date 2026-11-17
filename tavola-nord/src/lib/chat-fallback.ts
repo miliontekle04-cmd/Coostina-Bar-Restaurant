@@ -14,7 +14,8 @@ type Topic = "hours" | "booking" | "events" | "stage" | "drinks" | "menu" | "add
 
 const KEYWORDS: [Topic, RegExp][] = [
   ["reviews", /anmeld|review|rating|stjern|star|google/],
-  ["drinks", /drikk|drink|alkohol|alcohol|øl\b|beer|vin\b|wine|cocktail|juice|smoothie|brus|soda|sorrel|ginger/],
+  // \balk / \balc also catch typos like "alkhol", "alkol", "alcohl".
+  ["drinks", /drikk|drekk|drink|\balk|\balc|sprit|brennevin|skjenk|øl\b|pils|beer|\bvin\b|wine|cider|rum\b|vodka|whisk|\bgin\b|cocktail|juice|smoothie|brus|soda|sorrel|ginger/],
   ["events", /julebord|selskap|bursdag|birthday|party|event|firma|company|gruppe|group|meny for|set menu/],
   ["stage", /karaoke|open ?mic|stand ?-?up|komik|comed|scene|stage|quiz|musikk|music|fotball|football|kamp|match|sport/],
   ["booking", /book|bestill|reserv|(^|\s)bord|table|plass/],
