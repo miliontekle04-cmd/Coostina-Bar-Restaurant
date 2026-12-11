@@ -10,6 +10,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     { key: "menu", label: t.nav.menu },
     { key: "about", label: t.nav.about },
     { key: "events", label: t.nav.events },
+    { key: "karaoke", label: t.nav.karaoke },
+    { key: "sport", label: t.nav.sport },
     { key: "book", label: t.nav.book },
   ];
   const weekday = brand.hours[1];

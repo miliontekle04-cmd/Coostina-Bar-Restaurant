@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { EventPlanner } from "@/components/events/EventPlanner";
 import { brand } from "@/config/brand";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -25,7 +26,8 @@ export default async function EventsPage({ params }: Props) {
 
   return (
     <div className="page pb-16 pt-6">
-      <h1 className="display text-[clamp(3.5rem,10vw,7rem)] leading-none text-tomato">{t.events.heading}</h1>
+      <Breadcrumbs locale={locale} page="events" />
+      <h1 className="display text-[clamp(2.5rem,8vw,6rem)] leading-none text-tomato">{t.events.heading}</h1>
       <p className="mt-4 max-w-[60ch] text-lg">{t.events.lead}</p>
       <p className="mb-10 mt-1 max-w-[60ch] text-lg">
         {t.events.invoiceNote}{" "}

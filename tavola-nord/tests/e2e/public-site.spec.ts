@@ -4,9 +4,11 @@ import { useFreshIp, watchErrors } from "./helpers";
 
 const pages = [
   { nb: "/", en: "/en", enHeading: /Coostina/ },
-  { nb: "/meny", en: "/en/menu", enHeading: "Menu" },
+  { nb: "/meny", en: "/en/menu", enHeading: "Caribbean menu" },
   { nb: "/bestill-bord", en: "/en/book", enHeading: "Book a table" },
   { nb: "/selskap", en: "/en/events", enHeading: "Events" },
+  { nb: "/karaoke", en: "/en/karaoke", enHeading: "Karaoke and open mic" },
+  { nb: "/fotball-pa-storskjerm", en: "/en/live-sports", enHeading: "Watch football" },
   { nb: "/om-oss", en: "/en/about", enHeading: "About" },
   { nb: "/personvern", en: "/en/privacy", enHeading: "Privacy" },
 ];
@@ -65,6 +67,48 @@ test.describe("pages and navigation", () => {
   test("the internal /nb address sends people to the public one", async ({ page }) => {
     await page.goto("/nb");
     await expect(page).toHaveURL(/:\d+\/$/);
+  });
+
+  test("each page has one public address, and internal ones redirect to it", async ({ request }) => {
+    const moves = [
+      ["/menu", "/meny"],
+      ["/about", "/om-oss"],
+      ["/book?date=2030-01-01", "/bestill-bord?date=2030-01-01"],
+      ["/nb/menu", "/meny"],
+      ["/live-sports", "/fotball-pa-storskjerm"],
+      ["/reservation/abc", "/bestilling/abc"],
+    ];
+    for (const [from = "", to = ""] of moves) {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status(), from).toBe(308);
+      const target = new URL(response.headers().location ?? "", "http://localhost");
+      expect(target.pathname + target.search, from).toBe(to);
+    }
+    expect((await request.get("/karaoke", { maxRedirects: 0 })).status()).toBe(200);
+    expect((await request.get("/nb/finnes-ikke")).status()).toBe(404);
+  });
+
+  test("all structured data parses, and the menu lists its prices", async ({ page }) => {
+    for (const [path = "", type = ""] of [["/", "WebSite"], ["/meny", "Menu"], ["/karaoke", "BreadcrumbList"], ["/om-oss", "FAQPage"]]) {
+      await page.goto(path);
+      const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));
+      const match = blocks.find((block) => block["@type"] === type);
+      expect(match, `${type} on ${path}`).toBeTruthy();
+      if (type === "Menu") expect(match.hasMenuSection[0].hasMenuItem[0].offers.priceCurrency).toBe("NOK");
+    }
+  });
+
+  test("titles are unique, and titles and descriptions fit in search results", async ({ page }) => {
+    const seen = new Set<string>();
+    for (const path of pages.flatMap((entry) => [entry.nb, entry.en])) {
+      await page.goto(path);
+      const title = await page.title();
+      const description = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
+      expect(title.length, title).toBeLessThanOrEqual(62);
+      expect(description.length, description).toBeLessThanOrEqual(160);
+      expect(seen.has(title), title).toBe(false);
+      seen.add(title);
+    }
   });
 
   test("the sitemap, robots file and structured data are in place", async ({ page, request }) => {
@@ -137,7 +181,7 @@ test.describe("menu", () => {
 
 test.describe("responsive layout", () => {
   const widths = [320, 390, 768, 1024, 1440];
-  const paths = ["/", "/meny", "/bestill-bord", "/selskap", "/om-oss", "/personvern", "/en/events"];
+  const paths = ["/", "/meny", "/bestill-bord", "/selskap", "/karaoke", "/fotball-pa-storskjerm", "/om-oss", "/personvern", "/en/events"];
 
   for (const width of widths) {
     test(`no sideways scrolling at ${width}px`, async ({ page }) => {
@@ -162,7 +206,7 @@ test.describe("responsive layout", () => {
 });
 
 test.describe("accessibility", () => {
-  const paths = ["/", "/en/menu", "/en/book", "/en/events", "/en/about", "/en/privacy", "/finnes-ikke", "/admin/login"];
+  const paths = ["/", "/en/menu", "/en/book", "/en/events", "/karaoke", "/en/live-sports", "/en/about", "/en/privacy", "/finnes-ikke", "/admin/login"];
   for (const path of paths) {
     test(`${path} has no axe violations`, async ({ page }) => {
       await useFreshIp(page);

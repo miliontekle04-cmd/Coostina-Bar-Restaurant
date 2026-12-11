@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return Object.values(routes).flatMap((route) =>
     [route.nb, route.en].map((path) => ({
       url: `${base}${path}`,
-      alternates: { languages: { nb: `${base}${route.nb}`, en: `${base}${route.en}` } },
+      alternates: { languages: { nb: `${base}${route.nb}`, en: `${base}${route.en}`, "x-default": `${base}${route.nb}` } },
     })),
   );
 }

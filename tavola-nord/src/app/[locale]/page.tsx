@@ -103,7 +103,8 @@ export default async function HomePage({ params }: Props) {
                   <div className="flex aspect-square items-center justify-center bg-lagoon">
                     <PlateArt art={item.art} className="w-4/5" />
                   </div>
-                  <h3 className="display mt-4 text-xl">{item.name}</h3>
+                  {/* Only the first copy is a heading, so the page outline isn't doubled. */}
+                  {index < featured.length ? <h3 className="display mt-4 text-xl">{item.name}</h3> : <p className="display mt-4 text-xl leading-[1.12]">{item.name}</p>}
                   <p className="mt-1 text-ink-soft">{formatNok(item.priceNok, locale)}</p>
                 </li>
               ))}
@@ -125,7 +126,15 @@ export default async function HomePage({ params }: Props) {
           <ul className="grid content-center gap-6">
             {t.home.barPoints.map((point) => (
               <li key={point.h} className="border-t border-oil/40 pt-5">
-                <h3 className="display text-2xl text-oil">{point.h}</h3>
+                <h3 className="display text-2xl text-oil">
+                  {point.route ? (
+                    <Link href={routes[point.route][locale]} className="underline underline-offset-4">
+                      {point.h}
+                    </Link>
+                  ) : (
+                    point.h
+                  )}
+                </h3>
                 <p className="mt-1 text-mist/90">{point.p}</p>
               </li>
             ))}
@@ -154,7 +163,12 @@ export default async function HomePage({ params }: Props) {
                   style={{ objectPosition: item.focus }}
                 />
                 <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#1c181400_30%,#1c1814f2_85%)]" />
-                <h3 className="display text-3xl">{item.h}</h3>
+                <h3 className="display text-3xl">
+                  {/* The link covers the whole card. */}
+                  <Link href={routes[item.route][locale]} className="no-underline after:absolute after:inset-0 hover:underline">
+                    {item.h}
+                  </Link>
+                </h3>
                 <p className="mt-2 text-mist/90">{item.p}</p>
               </li>
             ))}

@@ -208,7 +208,7 @@ test.describe("booking API", () => {
   });
 
   test("quietly ignores bots that fill in the hidden field", async ({ request }) => {
-    const date = nextWednesday(31);
+    const date = nextWednesday(56);
     const response = await request.post("/api/reservations", {
       data: body(date, { website: "http://spam.example", guests: 10 }),
       headers: { "x-forwarded-for": freshIp() },
@@ -220,7 +220,7 @@ test.describe("booking API", () => {
 
   test("rate limits repeated requests from one address", async ({ request }) => {
     const headers = { "x-forwarded-for": freshIp() };
-    const date = nextWednesday(32);
+    const date = nextWednesday(63);
     const statuses: number[] = [];
     for (let i = 0; i < 9; i++) {
       const response = await request.post("/api/reservations", { data: body(date, { time: `${14 + i}:00` }), headers });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PlateArt } from "@/components/art/PlateArt";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { OpeningHours } from "@/components/site/OpeningHours";
 import { brand } from "@/config/brand";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -34,6 +35,7 @@ export default async function AboutPage({ params }: Props) {
   return (
     <div className="page pb-16 pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
+      <Breadcrumbs locale={locale} page="about" />
       <h1 className="display text-[clamp(3.5rem,10vw,7rem)] leading-none text-tomato">{t.about.heading}</h1>
       <p className="mt-4 max-w-[34ch] text-[clamp(1.4rem,2.6vw,2rem)] font-semibold leading-snug">{t.about.lead}</p>
 

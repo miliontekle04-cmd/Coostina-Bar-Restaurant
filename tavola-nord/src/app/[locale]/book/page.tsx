@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/booking/BookingForm";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { PlateArt } from "@/components/art/PlateArt";
 import { brand } from "@/config/brand";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -41,6 +42,7 @@ export default async function BookPage({ params, searchParams }: Props) {
   return (
     <div className="page grid gap-10 pb-16 pt-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div>
+        <Breadcrumbs locale={locale} page="book" />
         <h1 className="display text-[clamp(3rem,8vw,6rem)] leading-none text-tomato">{t.book.heading}</h1>
         <p className="mb-10 mt-4 max-w-[56ch] text-lg">{t.book.intro}</p>
         <BookingForm

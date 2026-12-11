@@ -5,7 +5,7 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-export type RouteKey = "home" | "menu" | "book" | "events" | "about" | "privacy";
+export type RouteKey = "home" | "menu" | "book" | "events" | "karaoke" | "sport" | "about" | "privacy";
 
 /** Public addresses. The folder names under app/[locale] use the English slugs. */
 export const routes: Record<RouteKey, Record<Locale, string>> = {
@@ -13,6 +13,8 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
   menu: { nb: "/meny", en: "/en/menu" },
   book: { nb: "/bestill-bord", en: "/en/book" },
   events: { nb: "/selskap", en: "/en/events" },
+  karaoke: { nb: "/karaoke", en: "/en/karaoke" },
+  sport: { nb: "/fotball-pa-storskjerm", en: "/en/live-sports" },
   about: { nb: "/om-oss", en: "/en/about" },
   privacy: { nb: "/personvern", en: "/en/privacy" },
 };
@@ -30,6 +32,16 @@ export function internalPathForNorwegian(pathname: string): string {
   const entry = (Object.entries(routes) as [RouteKey, Record<Locale, string>][]).find(([, r]) => r.nb === pathname);
   if (!entry) return `/nb${pathname}`;
   return entry[0] === "home" ? "/nb" : `/nb/${routes[entry[0]].en.replace("/en/", "")}`;
+}
+
+/**
+ * The public Norwegian address for an internal one, such as /menu or /reservation/abc.
+ * Without this, every Norwegian page also answers at its English slug and search engines see duplicates.
+ */
+export function publicPathForInternal(pathname: string): string | null {
+  if (pathname.startsWith("/reservation/")) return `${NB_MANAGE}${pathname.slice("/reservation/".length)}`;
+  const entry = Object.values(routes).find((r) => r.en === `/en${pathname}`);
+  return entry && entry.nb !== pathname ? entry.nb : null;
 }
 
 /** The same page in the other language, for the language switch. */

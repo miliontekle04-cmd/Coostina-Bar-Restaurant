@@ -9,7 +9,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { brand } from "@/config/brand";
 import { isLocale } from "@/i18n/routes";
 import { playfair, schibsted } from "@/lib/fonts";
-import { jsonLdString, restaurantJsonLd, siteUrl } from "@/lib/seo";
+import { jsonLdString, restaurantJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
 
 // The title is the fallback for pages without their own, such as the 404 page.
 export const metadata: Metadata = { metadataBase: new URL(siteUrl()), title: brand.fullName };
@@ -23,6 +23,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} data-scroll-behavior="smooth" className={`${playfair.variable} ${schibsted.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(restaurantJsonLd(locale)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd()) }} />
         <SiteHeader locale={locale} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

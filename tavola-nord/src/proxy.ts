@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { internalPathForNorwegian } from "@/i18n/routes";
+import { internalPathForNorwegian, publicPathForInternal } from "@/i18n/routes";
 
 /**
  * Norwegian lives at the root (/meny) and English under /en (/en/menu).
@@ -13,7 +13,16 @@ export function proxy(request: NextRequest) {
   // /nb/... is an internal address. Send people to the public one.
   if (pathname === "/nb" || pathname.startsWith("/nb/")) {
     const url = request.nextUrl.clone();
-    url.pathname = pathname === "/nb" ? "/" : "/not-found";
+    const rest = pathname.slice("/nb".length) || "/";
+    url.pathname = publicPathForInternal(rest) ?? rest;
+    return NextResponse.redirect(url, 308);
+  }
+
+  // /menu, /about and so on would otherwise show the Norwegian page a second time.
+  const publicPath = publicPathForInternal(pathname);
+  if (publicPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = publicPath;
     return NextResponse.redirect(url, 308);
   }
 
