@@ -5,7 +5,7 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-export type RouteKey = "home" | "menu" | "book" | "events" | "karaoke" | "sport" | "about" | "privacy";
+export type RouteKey = "home" | "menu" | "book" | "events" | "karaoke" | "sport" | "drinks" | "drinkList" | "about" | "privacy";
 
 /** Public addresses. The folder names under app/[locale] use the English slugs. */
 export const routes: Record<RouteKey, Record<Locale, string>> = {
@@ -15,6 +15,8 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
   events: { nb: "/selskap", en: "/en/events" },
   karaoke: { nb: "/karaoke", en: "/en/karaoke" },
   sport: { nb: "/fotball-pa-storskjerm", en: "/en/live-sports" },
+  drinks: { nb: "/alkoholfrie-drikker", en: "/en/alcohol-free-drinks" },
+  drinkList: { nb: "/drikkeliste", en: "/en/drink-list" },
   about: { nb: "/om-oss", en: "/en/about" },
   privacy: { nb: "/personvern", en: "/en/privacy" },
 };

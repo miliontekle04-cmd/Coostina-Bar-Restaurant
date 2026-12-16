@@ -5,7 +5,7 @@ import type { Locale } from "./routes";
  * Only facts the restaurant has confirmed belong here: no drinks (alkoholloven § 9-2), no fixed
  * weekly nights, and no teams or leagues until Coostina says which ones it shows.
  */
-export type LandingKey = "karaoke" | "sport";
+export type LandingKey = "karaoke" | "sport" | "drinks";
 
 type LandingText = {
   title: string;
@@ -39,6 +39,32 @@ export const landing: Record<LandingKey, Record<Locale, LandingText>> = {
         { h: "Open mic: the stage is yours", p: "Do you sing, play or do stand-up? At open mic the stage is yours. Follow us on Facebook, or call us to hear when the next one is." },
         { h: "Live music", p: "Local artists play on our music nights. Nights published on the website are listed here." },
         { h: "Food while you wait your turn", p: "The kitchen makes Caribbean street food to share, such as jerk chicken, saltfish cakes and island wings. For groups of 10 to 60, we can add karaoke or live music to your event." },
+      ],
+    },
+  },
+  drinks: {
+    nb: {
+      title: "Alkoholfrie drikker på Grünerløkka, Oslo",
+      description: "Karibiske alkoholfrie drikker på Grünerløkka i Oslo: hjemmelaget sorrel, ginger beer, tropisk smoothie og kokosvann. Se priser hos Coostina.",
+      heading: "Alkoholfrie drikker på Grünerløkka",
+      lead: "Hjemmelaget sorrel, sterk ginger beer og ferske smoothies med smak av Karibia. Du finner oss i Trondheimsveien 4A i Oslo.",
+      sections: [
+        { h: "Hva er sorrel?", p: "Sorrel er en karibisk drikk laget av hibiskusblomster. Vi lager vår egen med ingefær, kanel og nellik, og serverer den iskald." },
+        { h: "Hva er alkoholfri ginger beer?", p: "Navnet lurer mange: ginger beer er en ingefærbrus med mer styrke enn vanlig ginger ale. Vår er helt alkoholfri." },
+        { h: "Fersk smoothie med tropisk frukt", p: "Tropical Smoothie er laget med mango, ananas og pasjonsfrukt. Vi lager den fersk når du bestiller." },
+        { h: "Drikke og karibisk mat", p: "Prøv sorrel eller ginger beer til jerk chicken, saltfish cakes eller island wings. Vi har åpent alle dager fra kl. 14." },
+      ],
+    },
+    en: {
+      title: "Alcohol-Free Drinks in Grünerløkka, Oslo",
+      description: "Caribbean alcohol-free drinks in Grünerløkka, Oslo: house-made sorrel, ginger beer, tropical smoothies and coconut water. See prices at Coostina.",
+      heading: "Alcohol-free drinks in Grünerløkka, Oslo",
+      lead: "House-made sorrel, fiery ginger beer and fresh smoothies with a taste of the Caribbean, at Trondheimsveien 4A.",
+      sections: [
+        { h: "What is sorrel?", p: "Sorrel is a Caribbean drink made from hibiscus flowers. We make our own with ginger, cinnamon and clove, and serve it ice cold." },
+        { h: "What is alcohol-free ginger beer?", p: "The name fools many people: ginger beer is a ginger soda with more bite than ordinary ginger ale. Ours is completely alcohol-free." },
+        { h: "Fresh tropical fruit smoothies", p: "The Tropical Smoothie is mango, pineapple and passion fruit. We make it fresh when you order." },
+        { h: "Drinks with Caribbean food", p: "Try sorrel or ginger beer with jerk chicken, saltfish cakes or island wings. We are open every day from 14:00." },
       ],
     },
   },

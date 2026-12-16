@@ -9,6 +9,7 @@ const pages = [
   { nb: "/selskap", en: "/en/events", enHeading: "Events" },
   { nb: "/karaoke", en: "/en/karaoke", enHeading: "Karaoke and open mic" },
   { nb: "/fotball-pa-storskjerm", en: "/en/live-sports", enHeading: "Watch football" },
+  { nb: "/alkoholfrie-drikker", en: "/en/alcohol-free-drinks", enHeading: "Alcohol-free drinks" },
   { nb: "/om-oss", en: "/en/about", enHeading: "About" },
   { nb: "/personvern", en: "/en/privacy", enHeading: "Privacy" },
 ];
@@ -111,6 +112,13 @@ test.describe("pages and navigation", () => {
     }
   });
 
+  test("the drinks page lists alcohol-free drinks with prices, and is in the sitemap", async ({ page, request }) => {
+    await page.goto("/alkoholfrie-drikker");
+    await expect(page.getByRole("heading", { name: "Sorrel", exact: true })).toBeVisible();
+    await expect(page.getByText(/49\s*kr/)).toBeVisible();
+    expect(await (await request.get("/sitemap.xml")).text()).toContain("/alkoholfrie-drikker");
+  });
+
   test("the sitemap, robots file and structured data are in place", async ({ page, request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/en/events");
@@ -181,7 +189,7 @@ test.describe("menu", () => {
 
 test.describe("responsive layout", () => {
   const widths = [320, 390, 768, 1024, 1440];
-  const paths = ["/", "/meny", "/bestill-bord", "/selskap", "/karaoke", "/fotball-pa-storskjerm", "/om-oss", "/personvern", "/en/events"];
+  const paths = ["/", "/meny", "/bestill-bord", "/selskap", "/karaoke", "/fotball-pa-storskjerm", "/alkoholfrie-drikker", "/om-oss", "/personvern", "/en/events"];
 
   for (const width of widths) {
     test(`no sideways scrolling at ${width}px`, async ({ page }) => {
@@ -206,7 +214,7 @@ test.describe("responsive layout", () => {
 });
 
 test.describe("accessibility", () => {
-  const paths = ["/", "/en/menu", "/en/book", "/en/events", "/karaoke", "/en/live-sports", "/en/about", "/en/privacy", "/finnes-ikke", "/admin/login"];
+  const paths = ["/", "/en/menu", "/en/book", "/en/events", "/karaoke", "/en/live-sports", "/alkoholfrie-drikker", "/en/about", "/en/privacy", "/finnes-ikke", "/admin/login"];
   for (const path of paths) {
     test(`${path} has no axe violations`, async ({ page }) => {
       await useFreshIp(page);

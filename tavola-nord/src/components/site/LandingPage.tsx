@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { OpeningHours } from "@/components/site/OpeningHours";
 import { WhatsOn, type NightOut } from "@/components/site/WhatsOn";
@@ -8,8 +9,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { landing, type LandingKey } from "@/i18n/landing";
 import { routes, type Locale } from "@/i18n/routes";
 
-/** The karaoke and football pages: what it is, when it's on, how to get there. */
-export function LandingPage({ locale, page, today, events, photo }: { locale: Locale; page: LandingKey; today: string; events: NightOut[]; photo?: Photo }) {
+/** The karaoke, football and drinks pages: what it is, when it's on, how to get there. */
+export function LandingPage({ locale, page, today, events, photo, children }: { locale: Locale; page: LandingKey; today: string; events: NightOut[]; photo?: Photo; children?: ReactNode }) {
   const t = getDictionary(locale);
   const text = landing[page][locale];
 
@@ -37,6 +38,7 @@ export function LandingPage({ locale, page, today, events, photo }: { locale: Lo
       </div>
 
       <WhatsOn locale={locale} today={today} items={events} />
+      {children}
 
       <div className="page grid gap-10 py-16 md:grid-cols-2">
         {text.sections.map((section) => (
